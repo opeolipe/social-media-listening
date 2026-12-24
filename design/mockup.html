@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Waspada Siber mockup</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a2b);--ink:light-dark(#10202f,#f2f6fa);--soft:light-dark(#4a5b6b,#b4c3d1);--line:light-dark(#c9d3dc,#34485c);--blue:light-dark(#0057a8,#8cc4ff);--sign:#0057a8;--yellow:#ffd21f;--red:light-dark(#b3201b,#ff9c94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{font-size:100%}html.big{font-size:122%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.5 Overpass,Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul{margin:0}h1,h2,h3{line-height:1.15;text-wrap:balance}
+a{color:var(--blue)}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.w{max-width:1080px;margin:auto;padding-inline:16px}
+.sample{background:var(--ink);color:var(--bg);font-size:.875rem;text-align:center;padding:6px 16px}
+header{background:var(--sign);color:#fff}
+header .w{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:12px}
+.brand{font-weight:900;font-size:1.375rem;color:#fff;text-decoration:none;margin-right:auto;padding-block:8px}
+nav{display:flex;gap:4px;align-items:center}
+nav a,#big{color:#fff;background:none;border:0;text-decoration:none;min-height:44px;display:flex;align-items:center;padding:0 12px;border-radius:8px;font-weight:600}
+nav a[aria-current]{background:#fff;color:#0057a8}
+#big{border:2px solid #fff}#big[aria-pressed=true]{background:#fff;color:#0057a8}
+nav a,#big,.btn,.tag{line-height:1.2;padding-top:.2em}
+:is(header,.top,.help) :focus-visible{outline-color:currentColor}
+main{padding-block:24px 56px}
+.lead{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;justify-content:space-between;margin-bottom:16px}
+.lead h1{font-size:clamp(1.75rem,5vw,2.5rem);font-weight:900}.soft{color:var(--soft)}
+.top{background:var(--yellow);color:#10202f;border-radius:20px;padding:clamp(20px,4vw,36px);display:grid;gap:20px 40px}
+.top h2{font-size:clamp(1.625rem,4.4vw,2.375rem);font-weight:900;margin:12px 0 8px}
+.steps{list-style:none;padding:0;display:grid;gap:12px;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:12px;font-weight:600}
+.steps li::before{content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;background:#10202f;color:#fff;display:grid;place-items:center;font-weight:700;line-height:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 20px;border-radius:10px;font-weight:700;text-decoration:none;background:#10202f;color:#fff;border:0}
+.help{background:#b3201b;color:#fff;border-radius:20px;padding:20px clamp(20px,4vw,36px);margin-top:16px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.help h2{font-size:1.375rem}.help .btn{background:#fff;color:#8d1510}
+.sec{margin:36px 0 12px;font-size:1.5rem;font-weight:900}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cats button{background:none;border:2px solid var(--line);border-radius:14px;padding:14px;text-align:left;display:grid;gap:8px;font-weight:700;line-height:1.2;align-content:start}
+.cats svg{width:36px;height:36px;color:var(--blue)}.cats span{font-weight:400;color:var(--soft)}
+.cats button[aria-pressed=true]{background:var(--sign);border-color:var(--sign);color:#fff}.cats [aria-pressed=true] :is(svg,span){color:#fff}
+.find{display:block;margin-top:16px;font-weight:600}
+input{display:block;width:100%;font:inherit;min-height:48px;margin-top:4px;padding:8px 14px;border:2px solid var(--soft);border-radius:10px;background:var(--bg);color:var(--ink)}
+input::placeholder{color:var(--soft);opacity:1}
+.feed{list-style:none;padding:0;margin-top:8px}
+.feed li{border-bottom:1px solid var(--line);padding-block:20px;display:grid;gap:6px}
+.feed h3{font-size:1.25rem;font-weight:700}.feed h3 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+.do b{color:var(--blue)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.9375rem;font-weight:700;padding:3px 10px 3px 6px;border-radius:99px;border:2px solid currentColor;justify-self:start}
+.tag svg{width:18px;height:18px}
+.belum{border-style:dashed}.dibantah{color:var(--red)}.top .tag{color:#10202f}
+.back{display:inline-flex;min-height:44px;align-items:center;font-weight:600}
+.page{max-width:720px}.page h1{font-size:clamp(1.75rem,5vw,2.5rem);font-weight:900;margin:12px 0}
+.page h2{font-size:1.375rem;font-weight:900;margin:32px 0 12px}
+.page .steps li::before{background:var(--sign)}
+.now{background:var(--yellow);color:#10202f;border-radius:16px;padding:20px}.now h2{margin-top:0}
+.note{border:2px dashed var(--soft);border-radius:12px;padding:14px;margin:16px 0}
+.src{padding:0;list-style:none}.src li{padding-block:10px;border-bottom:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}summary{font-weight:700;font-size:1.125rem;padding-block:16px;cursor:pointer}details .steps{padding-bottom:20px}
+footer{border-top:1px solid var(--line);padding-block:20px;color:var(--soft)}
+@media(min-width:800px){.top{grid-template-columns:1.15fr 1fr;align-items:center}}
+@media(max-width:640px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}nav{order:3;width:100%;flex-wrap:wrap}nav a{flex:1 0 auto;justify-content:center}}
+</style></head><body>
+<div class="sample">Contoh desain. Semua peringatan di halaman ini fiktif.</div>
+<header><div class="w"><a class="brand" href="#beranda">Waspada Siber</a><nav aria-label="Menu utama"><a href="#beranda">Beranda</a><a href="#darurat">Darurat</a><a href="#tentang">Tentang</a></nav><button id="big" aria-pressed="false">Huruf besar</button></div></header>
+<main class="w" id="main" tabindex="-1" style="outline:0"></main>
+<footer><div class="w">Kami merangkum laporan publik. Jika ragu, periksa langsung ke situs resmi. Menemukan kesalahan? Gunakan “Laporkan kesalahan” di halaman Tentang.</div></footer>
+<script>
+{
+const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const labels={resmi:['Resmi','<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>','Diumumkan lembaga resmi atau pihak yang terdampak.'],media:['Dilaporkan media','<path d="M4 5h13v14H4zM17 9h3v10h-3M7 9h7M7 13h7"/>','Diberitakan media yang kami percaya.'],belum:['Belum terverifikasi','<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7M12 17h.01"/>','Baru berasal dari media sosial. Bisa saja salah.'],dibantah:['Dibantah','<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/>','Sumber tepercaya menyatakan klaim ini tidak benar.']};
+const cats={tipu:['Penipuan','<path d="M4 5h16v11H9l-5 4z"/><path d="M12 8v3M12 13.5h.01"/>'],data:['Data bocor','<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/>'],layanan:['Layanan terganggu','<path d="M4 9a12 12 0 0 1 16 0M7 13a7 7 0 0 1 10 0M12 18h.01M4 20 20 4"/>'],app:['Aplikasi berbahaya','<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v5M12 16h.01"/>']};
+const A=[
+{id:'apk-kurir',c:'tipu',l:'media',t:'File “foto paket” di WhatsApp bisa menguras rekening',s:'Penipu mengaku sebagai kurir dan mengirim file berakhiran .apk. Jika dipasang, aplikasi itu dapat membaca SMS dan kode OTP.',who:'Pengguna HP Android yang menerima file dari nomor tidak dikenal.',a:['Jangan buka file .apk dari WhatsApp.','Cek paket di aplikasi atau situs resmi kurir.','Blokir dan laporkan nomor pengirim.'],h:['Aktifkan mode pesawat agar HP terputus dari internet.','Dari HP lain, hubungi bank lewat nomor resmi dan minta rekening diamankan.','Hapus aplikasi yang tadi dipasang.','Ganti kata sandi dari perangkat lain yang aman.'],src:[['Media nasional A','24 Des, 09.10'],['Media nasional B','24 Des, 10.25']],w:'2 jam lalu'},
+{id:'pembaruan-hp',c:'app',l:'resmi',t:'Perbarui browser HP Anda hari ini',s:'Pembuat browser merilis perbaikan untuk celah keamanan yang sudah dipakai penyerang.',who:'Pengguna yang belum memasang versi terbaru.',a:['Buka Play Store atau App Store.','Cari nama browser Anda, lalu pilih Perbarui.','Tutup dan buka lagi browser setelah selesai.'],h:['Pasang pembaruan sekarang.','Ganti kata sandi jika melihat aktivitas akun yang aneh.'],src:[['Pengumuman pembuat browser','24 Des, 07.00']],w:'5 jam lalu'},
+{id:'dugaan-bank',c:'data',l:'belum',t:'Dugaan kebocoran data di sebuah bank',s:'Sebuah akun X mengklaim memiliki data nasabah. Belum ada konfirmasi dari bank, media, atau lembaga resmi.',who:'Belum diketahui.',a:['Jangan berikan OTP atau PIN kepada penelepon yang mengaku dari bank.','Aktifkan notifikasi transaksi.','Tunggu informasi dari situs resmi bank Anda.'],h:['Jika ada transaksi yang tidak dikenal, segera hubungi bank lewat nomor resmi.'],src:[['Unggahan publik di X','24 Des, 08.40']],w:'3 jam lalu'},
+{id:'layanan-kota',c:'layanan',l:'media',t:'Layanan daring sebuah kota terganggu serangan ransomware',s:'Beberapa layanan daring berhenti sementara. Pemulihan masih berlangsung.',who:'Warga yang memakai layanan daring kota tersebut.',a:['Gunakan loket langsung untuk urusan mendesak.','Abaikan pesan yang meminta biaya “pemulihan data”.'],h:['Simpan bukti urusan yang tertunda.','Tanyakan statusnya ke loket resmi.'],src:[['Media nasional B','23 Des, 16.30']],w:'Kemarin'},
+{id:'kabar-atm',c:'tipu',l:'dibantah',t:'Tidak benar: semua kartu ATM harus diganti malam ini',s:'Pesan berantai ini sudah dibantah. Tautan di dalamnya mengarah ke halaman palsu.',who:'Penerima pesan berantai.',a:['Jangan teruskan pesannya.','Jangan buka tautannya.'],h:['Jika sudah mengisi data kartu, segera hubungi bank dan blokir kartu.'],src:[['Pernyataan lembaga resmi','23 Des, 13.00']],w:'Kemarin'}];
+const main=document.getElementById('main');let cat='',q='';
+const tag=l=>`<span class="tag ${l}">${svg(labels[l][1])}${labels[l][0]}</span>`;
+const steps=x=>`<ol class="steps">${x.map(i=>`<li><span>${i}</span></li>`).join('')}</ol>`;
+const help='<section class="help"><div><h2>Sudah terlanjur klik atau kirim uang?</h2><p>Bertindak cepat bisa membatasi kerugian.</p></div><a class="btn" href="#darurat">Buka langkah darurat</a></section>';
+const list=()=>{const r=A.filter(x=>(cat||q||x!==A[0])&&(!cat||x.c===cat)&&(x.t+x.s).toLowerCase().includes(q.toLowerCase()));document.getElementById('feed').innerHTML=r.map(x=>`<li>${tag(x.l)}<h3><a href="#${x.id}">${x.t}</a></h3><p class="do"><b>Lakukan:</b> ${x.a[0]}</p><p class="soft">Sumber: ${x.src.map(s=>s[0]).join(', ')} (${x.w})</p></li>`).join('')||'<li>Tidak ada laporan yang ditemukan. Ini bukan berarti pasti aman.</li>';
+document.querySelectorAll('.cats button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cat))};
+const home=()=>{const x=A[0];main.innerHTML=`<div class="lead"><h1>Yang perlu diwaspadai hari ini</h1><p class="soft">Diperbarui Kamis, 24 Desember, 12.00 WIB</p></div><section class="top"><div>${tag(x.l)}<h2>${x.t}</h2><p>${x.s}</p></div><div>${steps(x.a)}<p style="margin-top:20px"><a class="btn" href="#${x.id}">Baca penjelasan lengkap</a></p></div></section>${help}<h2 class="sec">Pilih jenis ancaman</h2><div class="cats">${Object.entries(cats).map(([k,v])=>`<button data-c="${k}">${svg(v[1])}<div>${v[0]}<br><span>${A.filter(a=>a.c===k).length} laporan</span></div></button>`).join('')}</div><label class="find">Cari pesan atau kabar yang Anda terima<input id="q" type="search" placeholder="Contoh: paket, OTP, bank" value="${q.replace(/[&"<]/g,'')}"></label><h2 class="sec">Laporan lainnya</h2><ul class="feed" id="feed" aria-live="polite"></ul>`;
+main.querySelectorAll('.cats button').forEach(b=>b.onclick=()=>{cat=cat===b.dataset.c?'':b.dataset.c;list()});document.getElementById('q').oninput=e=>{q=e.target.value;list()};list()};
+const detail=x=>main.innerHTML=`<article class="page"><a class="back" href="#beranda">← Kembali</a><div>${tag(x.l)}</div><h1>${x.t}</h1><p>${x.s}</p><p class="soft" style="margin-top:8px">${labels[x.l][2]} Pertama terlihat: ${x.src[0][1]} WIB.</p>${x.l==='belum'?'<p class="note">Nama bank tidak kami tulis sampai ada konfirmasi. Sumber klaim tetap kami cantumkan di bawah agar bisa Anda periksa.</p>':''}<section class="now" style="margin-top:20px"><h2>Cara menghindari</h2>${steps(x.a)}</section><h2>Jika sudah terkena</h2>${steps(x.h)}<h2>Siapa yang terdampak</h2><p>${x.who}</p><h2>Sumber</h2><ul class="src">${x.src.map(s=>`<li><b>${s[0]}</b><br><span class="soft">${s[1]} WIB, tautan asli akan tampil di sini</span></li>`).join('')}</ul></article>`;
+const em=[['Saya sudah mengirim uang',['Hubungi bank atau e-wallet Anda sekarang lewat nomor resmi. Minta transaksi ditahan.','Laporkan ke Indonesia Anti-Scam Centre (IASC). Butuh bantuan? Hubungi Kontak OJK 157.','Simpan bukti transfer, nomor rekening tujuan, dan isi percakapan.']],['Saya memasang file atau aplikasi aneh',A[0].h],['Saya memberikan kode OTP atau PIN',['Hubungi bank atau penyedia akun lewat nomor resmi.','Ganti PIN dan kata sandi.','Keluarkan semua perangkat yang tidak Anda kenal dari akun.']],['WhatsApp saya diambil alih',['Daftarkan lagi nomor Anda di aplikasi WhatsApp resmi.','Jangan berikan kode verifikasi kepada siapa pun.','Beri tahu keluarga lewat telepon agar tidak mengirim uang.','Aktifkan verifikasi dua langkah.']]];
+const urgent=()=>main.innerHTML=`<article class="page"><h1>Tenang. Apa yang terjadi?</h1><p>Pilih yang paling sesuai, lalu ikuti dari langkah pertama.</p><div style="margin-top:16px">${em.map((e,i)=>`<details ${i?'':'open'}><summary>${e[0]}</summary>${steps(e[1])}</details>`).join('')}</div></article>`;
+const about=()=>main.innerHTML=`<article class="page"><h1>Dari mana informasi ini?</h1><p>Kami mengumpulkan laporan publik empat kali sehari. AI membantu merangkum, dan setiap laporan mencantumkan sumbernya.</p><h2>Arti label</h2><ul class="src">${Object.keys(labels).map(l=>`<li>${tag(l)}<br>${labels[l][2]}</li>`).join('')}</ul><h2>Laporkan kesalahan</h2><p>Alamat kontak akan ditentukan sebelum peluncuran.</p></article>`;
+const go=()=>{const h=location.hash.slice(1),x=A.find(a=>a.id===h);x?detail(x):h==='darurat'?urgent():h==='tentang'?about():home();document.querySelectorAll('nav a').forEach(a=>a.hash===(x||!h?'#beranda':'#'+h)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))};
+addEventListener('hashchange',()=>{go();scrollTo(0,0);main.focus({preventScroll:true})});
+document.getElementById('big').onclick=e=>e.target.setAttribute('aria-pressed',document.documentElement.classList.toggle('big'));
+go();
+}
+</script></body></html>

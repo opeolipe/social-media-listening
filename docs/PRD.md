@@ -19,7 +19,8 @@ The scale is large. The Indonesia Anti-Scam Centre (IASC) had received [741,545 
 | Language | Indonesian only |
 | Threats | Scams and phishing; data breaches; ransomware and outages; malware and app flaws |
 | Sources | News, blogs and advisories; X; Threads |
-| Verification | Publish everything, with a reliability label |
+| Verification | Publish everything, with a reliability label and its source; withhold the accused organization's name on social-only claims |
+| Approved news | Antara, CNN Indonesia, CNBC Indonesia, detikcom |
 | Freshness | A few times a day |
 | Delivery | Web dashboard only |
 | Budget | About $50 a month maximum |
@@ -82,12 +83,24 @@ The scale is large. The Indonesia Anti-Scam Centre (IASC) had received [741,545 
 Auto-publishing unverified claims is the product's largest risk. These rules keep the chosen approach but limit the harm:
 
 - Unverified titles begin with "Dugaan" and say who is making the claim.
-- **Proposed default:** a claim based only on social posts is published without naming the accused organization until media or an official source names it. Example: "Dugaan kebocoran data di sebuah bank". See decision D1.
+- A claim based only on social posts is published without naming the accused organization until approved media or an official source names it. Example: "Dugaan kebocoran data di sebuah bank".
+- Every alert, including unverified ones, shows its source and a link. The linked post may itself name the organization, so the alert says that we have not confirmed the claim. If a source breaks the safety rule below, name the platform and time but do not link it.
 - Never name private individuals, publish leaked data, or link to leak sites, malware or live phishing pages.
 - Unverified alerts leave the main feed after 72 hours without confirmation.
 - Every page has a "Laporkan kesalahan" contact.
 
 **Legal note (not legal advice).** In April 2025 the Constitutional Court ruled that [corporations and institutions cannot use the ITE Law's defamation article (27A)](https://www.tempo.co/hukum/5-fakta-putusan-mk-soal-uu-ite-lembaga-tak-bisa-laporkan-pencemaran-nama-baik-1374496). Individuals still can, and [the false-information article, 28(3), remains, read as covering physical unrest](https://news.detik.com/berita/d-7891027/mk-kabulkan-gugatan-terkait-uu-ite-ubah-pasal-pencemaran-nama-baik-dan-hoax). Civil claims and the new Criminal Code were not researched. Get a short legal review before public launch.
+
+### Experience principles
+
+The first design is in `design/mockup.html`, with screenshots beside it. All alerts in it are fictional.
+
+- **One main warning first**, with three steps the reader can take now.
+- **Emergency help is always one tap away**, for people who already clicked or paid.
+- **Everyday Indonesian**, short sentences, and any technical term explained.
+- **Three pages only:** Beranda, Darurat, Tentang.
+- **Large text by default**, a "Huruf besar" button, and touch targets of at least 44 px.
+- **Calm tone:** no countdowns, attack maps or alarming statistics.
 
 ## 7. Requirements
 
@@ -234,9 +247,9 @@ To be confirmed in a technical design before building:
 
 ## 14. Open decisions
 
-**Before Phase 1**
-- **D1 (owner):** Should social-only claims withhold the organization's name until media or officials name it? *Recommended: yes.*
-- **D2 (owner):** Which outlets count as approved news? *Proposed: Antara, CNN Indonesia, CNBC Indonesia and detikcom.*
+**Closed on 24 December 2026**
+- **D1:** Social-only claims withhold the organization's name, and always show the source.
+- **D2:** Approved news outlets are Antara, CNN Indonesia, CNBC Indonesia and detikcom.
 
 **Before public launch**
 - **D3 (owner):** Final name and domain.
