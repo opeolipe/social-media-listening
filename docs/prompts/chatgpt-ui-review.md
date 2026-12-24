@@ -9,11 +9,12 @@ SCREENSHOTS
 3. Unverified alert on a phone
 4. Emergency help on a phone
 5. Home on a desktop
+6. Emergency steps on a phone
 
 HOW IT WORKS
 - Home shows one main threat with three steps, then an emergency-help button, four threat categories, search and other reports.
 - Categories: Penipuan (scams), Data bocor (data breaches), Layanan terganggu (service disruption), Aplikasi berbahaya (dangerous apps).
-- Labels: Resmi (official), Dilaporkan media (reported by trusted news), Belum terverifikasi (social media only), Dibantah (refuted).
+- Labels: Dikonfirmasi pihak resmi (official), Diberitakan media tepercaya (reported by trusted news), Belum dikonfirmasi (social media only), Sudah dibantah (refuted).
 - Every alert shows its source. If a claim comes only from social media, we do not write the accused organization's name.
 - "Huruf besar" enlarges the text.
 - Colours: blue for navigation, yellow for the main warning and prevention steps, red for emergency help and refuted claims. Font: Overpass.

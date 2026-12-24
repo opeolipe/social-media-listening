@@ -1,6 +1,6 @@
 # PRD: Indonesian Cyber-Threat Awareness Dashboard
 
-**Status:** Draft v1 for owner review · **Date:** 24 December 2026 · **Working name:** Waspada Siber (placeholder)
+**Status:** Draft v2, after ChatGPT and DeepSeek reviews (see `docs/review-decisions.md`) for owner review · **Date:** 24 December 2026 · **Working name:** Waspada Siber (placeholder)
 
 A public website, in Indonesian, that shows the cyber threats affecting people in Indonesia now, how reliable each report is, and what an ordinary person should do about it. It is refreshed four times a day and costs at most $50 a month to run.
 
@@ -73,10 +73,10 @@ The scale is large. The Indonesia Anti-Scam Centre (IASC) had received [741,545 
 
 | Label shown | Rule | Treatment |
 |---|---|---|
-| **Resmi** | Published by an approved government body, or the affected organization or vendor itself | Normal |
-| **Dilaporkan media** | Reported by at least one approved news outlet | Normal; outlets named |
-| **Belum terverifikasi** | Only social posts or non-approved sites | Distinct style, warning text, never the top alert |
-| **Dibantah** | An official source or approved outlet refutes it | Correction shown first; stays visible for 30 days |
+| **Dikonfirmasi pihak resmi** | Published by an approved government body, or the affected organization or vendor itself | Normal |
+| **Diberitakan media tepercaya** | Reported by at least one approved news outlet | Normal; outlets named |
+| **Belum dikonfirmasi** | Only social posts or non-approved sites | Separate section below confirmed reports, warning text, never the top alert |
+| **Sudah dibantah** | An official source or approved outlet refutes it | Correction shown first; stays visible for 30 days. Used only when a trusted source publishes a refutation; we do not investigate claims ourselves |
 
 ### Safeguards for publishing everything
 
@@ -87,7 +87,8 @@ Auto-publishing unverified claims is the product's largest risk. These rules kee
 - Every alert, including unverified ones, shows its source and a link. The linked post may itself name the organization, so the alert says that we have not confirmed the claim. If a source breaks the safety rule below, name the platform and time but do not link it.
 - Never name private individuals, publish leaked data, or link to leak sites, malware or live phishing pages.
 - Unverified alerts leave the main feed after 72 hours without confirmation.
-- Every page has a "Laporkan kesalahan" contact.
+- Every page has a "Laporkan kesalahan" contact, which named organizations can also use to respond.
+- The site states that it never contacts readers first or asks for money, OTPs or PINs.
 
 **Legal note (not legal advice).** In April 2025 the Constitutional Court ruled that [corporations and institutions cannot use the ITE Law's defamation article (27A)](https://www.tempo.co/hukum/5-fakta-putusan-mk-soal-uu-ite-lembaga-tak-bisa-laporkan-pencemaran-nama-baik-1374496). Individuals still can, and [the false-information article, 28(3), remains, read as covering physical unrest](https://news.detik.com/berita/d-7891027/mk-kabulkan-gugatan-terkait-uu-ite-ubah-pasal-pencemaran-nama-baik-dan-hoax). Civil claims and the new Criminal Code were not researched. Get a short legal review before public launch.
 
@@ -124,6 +125,7 @@ The first design is in `design/mockup.html`, with screenshots beside it. All ale
 
 **P0-4 Alert content**
 - [ ] Contains: title, threat type, label, summary of at most 80 words, who is affected, "Cara menghindari", "Jika sudah terkena", sources, first-seen and updated times.
+- [ ] Shows three separate times: when the claim first appeared, when we published it, and when we last checked.
 - [ ] Every fact in the summary is supported by a listed source; unknown details are stated as unknown.
 - [ ] Text inside collected posts or articles is treated as data and cannot change the system's instructions.
 - [ ] If AI writing fails, the alert shows the source headline, link and standard advice.
@@ -133,13 +135,20 @@ The first design is in `design/mockup.html`, with screenshots beside it. All ale
 - [ ] AI selects advice but does not invent steps, phone numbers or links.
 - [ ] Money-loss advice puts contacting the bank and reporting to IASC first. Contacts are checked against official pages before launch and every three months.
 
+**P0-5b Emergency help**
+- [ ] Four clear choices: sent money, installed a suspicious app, gave away an OTP or PIN, lost WhatsApp. Each opens its own page.
+- [ ] Each page has steps, tappable official contacts with the number also shown as text, and evidence to save where relevant.
+- [ ] Reachable in one tap from every page; the right steps in at most two.
+- [ ] A person with incident-response experience reviews every step before launch.
+
 **P0-6 Dashboard**
 - [ ] Shows top threats, latest feed, filters for type and label, search, and last successful update.
 - [ ] Severity is ranked by fixed rules: how many people may be affected, whether it is active, and possible harm.
 - [ ] If the last update is over 12 hours old, a visible warning appears.
+- [ ] Search explains that it covers only this site's reports, shows the number found and offers a reset.
 - [ ] An empty result says "Tidak ada laporan yang ditemukan", never that people are safe.
 - [ ] Each alert has a permanent link.
-- [ ] Works at 360 px width, meets WCAG 2.1 AA, and never uses colour alone for labels.
+- [ ] Works at 320 px width and 200% zoom, meets WCAG 2.1 AA, and never uses colour alone for labels.
 - [ ] Main content appears within 2.5 seconds on a typical 4G phone.
 
 **P0-7 Owner page**
@@ -174,13 +183,15 @@ Feeds were tested on 24 December 2026 from a cloud server, which is similar to h
 | The Hacker News | RSS works | v1; app and malware flaws |
 | CISA Known Exploited Vulnerabilities | Data feed works | v1; only products common among consumers |
 | Tempo Tekno, BleepingComputer, BSSN | Blocked (403) | Do not bypass; ask for access or rely on coverage |
+| CSIRT Jawa Timur, SIPASTI (OJK) | Blocked (403) | Do not bypass; link readers to them only after checking by hand |
+| BSSN Honeynet | Did not load | Statistics rather than warnings; not needed for v1 |
 | Id-SIRTII | No connection | Retest; find an official route |
 | Komdigi | Home page blocked (403) | Find an official route |
 | Google News search | Unavailable (503) | Do not depend on it |
 | X | Paid official API | v1, strict limit |
 | Threads | Free-text search needs approval | P1; apply early |
 
-**Main gap:** no Indonesian government advisory source was reachable automatically. Until that is solved, "Resmi" will mostly come from vendors and CISA, or from the owner adding a link by hand.
+**Main gap:** no Indonesian government advisory source was reachable automatically. Until that is solved, "Dikonfirmasi pihak resmi" will mostly come from vendors and CISA, or from the owner adding a link by hand.
 
 **X:** the official price is [$0.005 per post read](https://docs.x.com/x-api/getting-started/pricing), with a configurable spending limit. $15 buys about 3,000 reads a month: roughly 65 new posts and 30 rechecks a day. This is a sample, not full coverage. X also [requires deleted or modified posts to be reflected](https://docs.x.com/developer-terms/policy).
 
@@ -216,6 +227,7 @@ To be confirmed in a technical design before building:
 | Metric | Target | How measured |
 |---|---|---|
 | Comprehension | 4 of 5 family/friends explain threat and next step within 60 s | Test before launch |
+| Finds emergency help | Within 15 s; all testers can state the correct first step | Same test, including one person aged 60+ |
 | Label accuracy | 95% or higher | Owner reviews 50 alerts before launch, then 20 a month |
 | Unsupported facts in summaries | 0 in the 50-alert launch review | Same review |
 | Duplicate alerts | Under 10% | Same review |
@@ -229,7 +241,7 @@ To be confirmed in a technical design before building:
 | Phase | Result | Exit check | Useful Claude skills |
 |---|---|---|---|
 | 0. Prepare | Decisions closed, advice drafted, Threads application sent, technical plan | Owner approves plan and advice | `writing-plans`, `ux-copy` |
-| 1. Data | Feeds collected, grouped, labelled and summarized; no public site | 50-alert review meets section 11 targets | `web-scraping`, `test-driven-development`, `claude-api` |
+| 1. Data | Feeds collected, grouped, labelled and summarized; no public site | One-week private trial: owner reviews every alert (at least 50), including planted false claims; section 11 targets met | `web-scraping`, `test-driven-development`, `claude-api` |
 | 2. Dashboard | Private site and owner page | 5-person comprehension test passes | `frontend-design`, `dataviz`, `accessibility-review` |
 | 3. X and launch | X added, spending caps tested, public release | Security and legal checks done; two weeks of stable private running | `security-review`, `verification-before-completion` |
 | 4. Expand | Threads, trends, then neighbouring countries | Based on real use | `write-spec` |
@@ -240,7 +252,7 @@ To be confirmed in a technical design before building:
 |---|---|
 | A false claim causes panic or harms someone | Section 6 safeguards, fast hiding, visible corrections |
 | AI invents or distorts facts | Source-only writing, fixed labels, reviewed advice, regular sampling |
-| Scammers plant posts to get links or false claims onto the site | No links to suspicious sites; social-only posts can never rise above "Belum terverifikasi" |
+| Scammers plant posts to get links or false claims onto the site | No links to suspicious sites; social-only posts can never rise above "Belum dikonfirmasi" |
 | Sources block access or change format | Independent sources, failure warnings, no bypassing blocks |
 | X's small sample misses important posts | News is the base; tune search terms monthly |
 | Owner is unavailable | Site keeps labelling safely; stale warning appears if updates stop |
@@ -250,6 +262,10 @@ To be confirmed in a technical design before building:
 **Closed on 24 December 2026**
 - **D1:** Social-only claims withhold the organization's name, and always show the source.
 - **D2:** Approved news outlets are Antara, CNN Indonesia, CNBC Indonesia and detikcom.
+
+**Raised by the reviews (owner)**
+- **D8:** Add a WhatsApp share button to version 1? It has no messaging cost, but changes the "dashboard only" decision. *Recommended: yes, for confirmed reports only.*
+- **D9:** Keep unverified claims in a separate section, or remove them from version 1? *Recommended: keep separate, then decide using the one-week trial.*
 
 **Before public launch**
 - **D3 (owner):** Final name and domain.
